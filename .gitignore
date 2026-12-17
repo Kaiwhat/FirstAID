@@ -43,3 +43,19 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Android build output not covered by /build/
+/android/build/
+/android/.kotlin/
+
+# Packaged installers
+*.apk
+*.aab
+
+# Environment variables / secrets
+.env
+.env.*
+**/secrets.properties
+
+# Test coverage
+coverage/

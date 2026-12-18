@@ -19,6 +19,16 @@ FirstAid+ 是一款以緊急醫療救援與第一線急救輔助為核心的 Flu
 ### 3. 定位服務
 - 使用者位置取得
 
+### 4. 雙模式介面
+- **一般民眾模式（Layperson）**：App 預設首頁，提供止血、AED、CPR、哈姆立克等常用急救入口與即時位置地圖。
+- **專業模式（Expert）**：由首頁右上角「切換專業模式」進入，供具備急救訓練的使用者使用，後續將整合專業評估流程。
+
+### 5. 專業評估流程（開發中）
+- **MPCW**：病患評估流程，依「創傷（Trauma）」與「非創傷（Non-Traumatic）」分流，涵蓋意識、呼吸道、呼吸、循環、生命徵象、神經功能與暴露檢查等步驟。
+- **CSMR**：脊椎固定（Spine Stabilization）相關指引。
+
+> 以上專業模組目前僅建立檔案架構，內容尚在開發中。
+
 ## 技術使用
 
 | 技術 | 用途 |
@@ -35,7 +45,7 @@ FirstAid+ 是一款以緊急醫療救援與第一線急救輔助為核心的 Flu
 
 本專案目前採用以功能模組為基礎的組織方式（Feature-oriented），並持續進行架構重構，將應用程式入口、初始化流程、功能模組、共用元件與基礎服務逐步分離。
 
-### 目標目錄結構
+### 目前目錄結構
 
 ```text
 lib/
@@ -49,34 +59,53 @@ lib/
 ├── bootstrap/
 │   └── bootstrap.dart
 │
-├── core/
-│   └── services/
-│       └── location/
-│           ├── location_service.dart
-│
 ├── shared/
+│   ├── models/
+│   │   └── step_data.dart
+│   ├── services/
+│   │   └── location/
+│   │       └── location_service.dart
 │   └── widgets/
 │       ├── square_button.dart
+│       └── step_player.dart
 │
 └── features/
+    ├── layperson/          # 一般民眾模式（預設首頁）
+    │   └── home_screen.dart
     │
-    ├── home/
-    │   └── presentation/
-    │       └── home_screen.dart
+    ├── expert/             # 專業模式
+    │   └── expert_screen.dart
     │
-    ├── aed/
-    │   └── presentation/
+    ├── first_aid/          # 急救指引
+    │   ├── bleeding.dart
+    │   ├── cpr.dart
+    │   └── heimlich.dart
     │
-    └── first_aid/
-        └── presentation/
+    ├── aed/                # AED 查詢
+    │   └── find_aed_page.dart
+    │
+    ├── MPCW/               # 病患評估流程（開發中）
+    │   ├── Shared/
+    │   │   ├── consciousness.dart
+    │   │   ├── breath.dart
+    │   │   ├── cycle.dart
+    │   │   └── vital_signs.dart
+    │   ├── Trauma/
+    │   │   └── airway.dart
+    │   └── Non-Traumatic/
+    │       ├── airway.dart
+    │       ├── disability.dart
+    │       └── exposure.dart
+    │
+    └── CSMR/               # 脊椎固定（開發中）
+        └── spine_stabilization.dart
 ```
 
 ### 架構設計原則
 
 - **App Layer**：管理應用程式主體、路由與全域導覽。
 - **Bootstrap Layer**：負責應用程式啟動及第三方服務初始化。
-- **Core Layer**：提供跨功能使用的基礎服務與工具。
-- **Shared Layer**：管理跨功能共用的狀態與 UI 元件。
+- **Shared Layer**：管理跨功能共用的服務（如定位）、資料模型與 UI 元件。
 - **Feature Layer**：依功能模組組織程式碼，降低不同功能之間的耦合。
 
 各功能模組依需求逐步拆分為 Data、Presentation 等層，避免 UI、資料處理與業務邏輯集中於單一檔案。
@@ -137,11 +166,13 @@ flutter run
 
 本專案持續改善程式碼架構，預計逐步完成：
 
-1. 將應用程式初始化、路由與導覽管理從 `main.dart` 分離。
-2. 將首頁及其他散落於根目錄的 UI 頁面移入對應 Feature。
-3. 將功能模組中的 UI、Controller、Service 與資料模型進一步分離。
-4. 將跨功能共用服務與元件集中管理。
-5. 建立更容易測試、維護與擴充的 Flutter 專案架構。
+- [x] 將應用程式初始化、路由與導覽管理從 `main.dart` 分離。
+- [x] 將首頁拆分為一般民眾模式與專業模式，並移入對應 Feature。
+- [x] 將跨功能共用服務（定位）與元件集中至 `shared/`。
+- [ ] 完成 MPCW、CSMR 專業評估流程內容並接入專業模式。
+- [ ] 抽出一般／專業模式首頁的共用版面元件，減少重複程式碼。
+- [ ] 將功能模組中的 UI、Controller、Service 與資料模型進一步分離。
+- [ ] 建立更容易測試、維護與擴充的 Flutter 專案架構。
 
 ## License
 

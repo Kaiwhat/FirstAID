@@ -1,11 +1,13 @@
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '/features/first_aid/bleeding.dart';
+import '/features/first_aid/Heimlich.dart';
 import '/core/services/location/location_service.dart';
 
 import 'package:test1/shared/widgets/square_button.dart';
 
-import '/features/first_aid/CPR.dart';
+import '/features/first_aid/cpr.dart';
 import '/features/aed/find_aed_page.dart';
 
 class HomeScreen extends StatefulWidget {

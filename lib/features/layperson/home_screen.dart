@@ -3,7 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '/features/first_aid/bleeding.dart';
 import '/features/first_aid/Heimlich.dart';
-import '/core/services/location/location_service.dart';
+import '/features/expert/expert_screen.dart';
+import '/shared/services/location/location_service.dart';
 
 import 'package:test1/shared/widgets/square_button.dart';
 
@@ -31,7 +32,29 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("緊急醫療助手"),
+        title: Text("FirstAID"),
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+        actions: <Widget>[
+          Padding(
+              padding: const EdgeInsets.only(right: 12.0),
+              child: Center(
+                  child: FilledButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const ExpertScreen(),
+                    ),
+                  );
+                },
+                style: FilledButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: Colors.blue,
+                ),
+                child: const Text('切換專業模式'),
+              ))),
+        ],
       ),
       body: Column(
         children: [

@@ -32,7 +32,6 @@ class _StepPlayerScreenState extends State<StepPlayerScreen> {
   StreamSubscription<void>? _onStepCompleteSub;
 
   bool _metronomeOn = false;
-  int _repeatCount = 0; // 0：第一次播完；1：第二次播完（下一步）
 
   final ScrollController _listController = ScrollController();
 
@@ -64,9 +63,8 @@ class _StepPlayerScreenState extends State<StepPlayerScreen> {
     _bgPlayer = AudioPlayer()..setReleaseMode(ReleaseMode.loop);
     _stepPlayer = AudioPlayer()..setReleaseMode(ReleaseMode.stop);
 
-    // 進場即開節拍器（loop 不要停）
     if (widget.showMetronome) {
-      _startMetronome();
+      _stopMetronome();
     } else {
       _metronomeOn = false; // 保險
     }
@@ -77,19 +75,11 @@ class _StepPlayerScreenState extends State<StepPlayerScreen> {
       _scrollToIndex(0);
     });
 
-    // 每步語音播完：先重播一次，再進下一步（最後一步結束後回到第一步）
     _onStepCompleteSub = _stepPlayer.onPlayerComplete.listen((_) async {
-      if (!mounted) return;
-      if (_repeatCount == 0) {
-        _repeatCount = 1;
-        await _replayCurrentStep();
+      if (_current < widget.steps.length - 1) {
+        await _playStep(_current + 1);
       } else {
-        _repeatCount = 0;
-        if (_current < widget.steps.length - 1) {
-          await _playStep(_current + 1);
-        } else {
-          await _playStep(0);
-        }
+        await _playStep(0);
       }
     });
   }
@@ -135,9 +125,14 @@ class _StepPlayerScreenState extends State<StepPlayerScreen> {
   Future<void> _playStep(int index) async {
     if (index < 0 || index >= widget.steps.length) return;
     setState(() => _current = index);
-    _repeatCount = 0;
 
     final asset = widget.steps[index].voiceAsset;
+    if (widget.steps[index].play) {
+      // 執行節拍器相關操作
+      await _startMetronome();
+    } else {
+      await _stopMetronome();
+    }
     try {
       await _stepPlayer.stop();
       final relative = asset.replaceFirst('assets/', '');
@@ -147,17 +142,6 @@ class _StepPlayerScreenState extends State<StepPlayerScreen> {
     }
 
     _scrollToIndex(index);
-  }
-
-  Future<void> _replayCurrentStep() async {
-    final asset = widget.steps[_current].voiceAsset;
-    try {
-      await _stepPlayer.stop();
-      final relative = asset.replaceFirst('assets/', '');
-      await _stepPlayer.play(AssetSource(relative));
-    } catch (e) {
-      debugPrint('重播語音失敗: $asset\n$e');
-    }
   }
 
   void _scrollToIndex(int index) {

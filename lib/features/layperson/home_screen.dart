@@ -2,7 +2,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '/features/first_aid/bleeding.dart';
-import '/features/first_aid/Heimlich.dart';
+import '/features/first_aid/heimlich.dart';
 import '/features/expert/expert_screen.dart';
 import '/shared/services/location/location_service.dart';
 

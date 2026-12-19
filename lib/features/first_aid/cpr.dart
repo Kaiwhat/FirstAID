@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '/shared/models/step_data.dart';
 import '/shared/widgets/step_player.dart';
+import '/shared/widgets/choose_button.dart';
 
 /// =====================================================
 /// CPR：選擇頁（大人 / 嬰兒）
@@ -11,85 +12,76 @@ class CPRSelectionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget buildBtn({
-      required Color color,
-      required String label,
-      required String asset,
-      required VoidCallback onTap,
-      Alignment alignment = Alignment.center,
-    }) {
-      return Align(
-        alignment: alignment,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-          child: ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: color,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20)),
-              padding: EdgeInsets.zero,
-              minimumSize: const Size(150, 150),
-            ),
-            onPressed: onTap,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Image.asset(asset, width: 100, height: 100),
-                const SizedBox(height: 10),
-                Text(label,
-                    style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white)),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-
     return Scaffold(
-      appBar: AppBar(title: const Text("選擇 CPR 教學對象"), centerTitle: true),
+      appBar: AppBar(title: const Text("選擇對象"), centerTitle: true),
       body: Column(
         children: [
           Expanded(
-            child: buildBtn(
-              color: const Color(0xFF68A0FF),
-              label: '大人',
-              asset: 'assets/adult_icon.png',
-              alignment: Alignment.topCenter,
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => StepPlayerScreen(
-                      title: 'CPR 教學（大人）',
-                      steps: cprAdultSteps,
-                      showMetronome: true,
+            flex: 1,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16.0, 0.0, 16.0, 8.0),
+              child: ChooseButton(
+                color: const Color(0xFF68A0FF),
+                label: '成人：7 歲以上',
+                asset: 'assets/adult_icon.png',
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => StepPlayerScreen(
+                        title: '心肺復甦術',
+                        steps: cprAdultSteps,
+                        showMetronome: true,
+                      ),
                     ),
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             ),
           ),
           Expanded(
-            child: buildBtn(
-              color: const Color(0xFFAB76F9),
-              label: '嬰兒',
-              asset: 'assets/child_icon.png',
-              alignment: Alignment.bottomCenter,
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => StepPlayerScreen(
-                      title: 'CPR 教學（嬰兒）',
-                      steps: cprInfantSteps,
-                      showMetronome: true,
+            flex: 1,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16.0, 8.0, 16.0, 8.0),
+              child: ChooseButton(
+                color: const Color(0xFF68A0FF),
+                label: '兒童：1 歲至 7 歲',
+                asset: 'assets/child_icon.png',
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => StepPlayerScreen(
+                        title: '心肺復甦術',
+                        steps: cprAdultSteps,
+                        showMetronome: true,
+                      ),
                     ),
-                  ),
-                );
-              },
+                  );
+                },
+              ),
+            ),
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16.0, 8.0, 16.0, 16.0),
+              child: ChooseButton(
+                color: const Color(0xFFAB76F9),
+                label: '嬰兒：未滿 1 歲',
+                asset: 'assets/child_icon.png',
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => StepPlayerScreen(
+                        title: '心肺復甦術',
+                        steps: cprInfantSteps,
+                        showMetronome: true,
+                      ),
+                    ),
+                  );
+                },
+              ),
             ),
           ),
         ],
@@ -126,6 +118,7 @@ final List<StepData> cprAdultSteps = [
     imageAsset: 'assets/CPR(成人)/CPR(成人)-5.gif',
     text: '第5步驟：胸外按壓\n以 100–120 次／分鐘節奏垂直下壓 5–6 公分，每次完全回彈，共 30 下。',
     voiceAsset: 'assets/急救指導語音檔/CPR成人/CPR成人-5.mp3',
+    play: true,
   ),
   StepData(
     imageAsset: 'assets/CPR(成人)/CPR(成人)-6.gif',
@@ -141,6 +134,7 @@ final List<StepData> cprAdultSteps = [
     imageAsset: 'assets/CPR(成人)/CPR(成人)-8.gif',
     text: '第8步驟：30：2 循環持續施救\n持續「30次按壓加吹2口氣」循環；若 AED 到場，依語音指示操作，直到患者恢復或專業人員接手。',
     voiceAsset: 'assets/急救指導語音檔/CPR成人/CPR成人-8.mp3',
+    play: true,
   ),
 ];
 
@@ -164,10 +158,11 @@ final List<StepData> cprInfantSteps = [
     voiceAsset: 'assets/急救指導語音檔/CPR嬰兒/CPR嬰兒-3.mp3',
   ),
   StepData(
-    imageAsset: 'assets/CPR(嬰兒)/CPR(嬰兒)-4.gif',
+    imageAsset: 'assets/CPR(嬰兒)/CPR(嬰兒)-4-2.gif',
     text:
         '第4步驟：手指定位與胸外按壓\n以食指加中指置於兩乳頭連線下方胸骨中央。垂直下壓約嬰兒胸厚 1/3，勿超過 6 公分，節奏 100–120 次／分，共30次。',
     voiceAsset: 'assets/急救指導語音檔/CPR嬰兒/CPR嬰兒-4.mp3',
+    play: true,
   ),
   StepData(
     imageAsset: 'assets/CPR(嬰兒)/CPR(嬰兒)-5.gif',

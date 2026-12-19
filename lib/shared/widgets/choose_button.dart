@@ -11,7 +11,7 @@ class ChooseButton extends StatelessWidget {
     super.key,
     required this.label,
     required this.color,
-    required this.asset,
+    this.asset = '',
     required this.onTap,
     this.remark = '',
   });
@@ -31,8 +31,8 @@ class ChooseButton extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.asset(asset, width: 100, height: 100),
-          const SizedBox(height: 10),
+          if (asset.isNotEmpty) Image.asset(asset, width: 100, height: 100),
+          const SizedBox(height: 20),
           Text(
             label,
             style: const TextStyle(

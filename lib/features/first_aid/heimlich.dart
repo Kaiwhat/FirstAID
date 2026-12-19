@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '/shared/widgets/step_player.dart';
 import '/shared/models/step_data.dart';
+import '/shared/widgets/choose_button.dart';
 
 /// =====================================================
 /// 哈姆立克：選擇頁（成人 / 嬰兒）
@@ -11,76 +12,54 @@ class HeimlichSelectionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget buildBtn({
-      required Color color,
-      required String label,
-      required String asset,
-      required bool isAdult,
-      required Alignment alignment,
-    }) {
-      return Align(
-        alignment: alignment,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-          child: ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: color,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20)),
-              padding: EdgeInsets.zero,
-              minimumSize: const Size(150, 150),
-            ),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => StepPlayerScreen(
-                    title: isAdult ? '哈姆立克 教學（成人）' : '哈姆立克 教學（嬰兒）',
-                    steps: isAdult ? heimlichAdultSteps : heimlichInfantSteps,
-                    showMetronome: false,
-                  ),
-                ),
-              );
-            },
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Image.asset(asset, width: 100, height: 100),
-                const SizedBox(height: 10),
-                Text(label,
-                    style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white)),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-
     return Scaffold(
-      appBar: AppBar(title: const Text("選擇 哈姆立克 教學對象"), centerTitle: true),
+      appBar: AppBar(title: const Text("選擇對象"), centerTitle: true),
       body: Column(
         children: [
           Expanded(
-            child: buildBtn(
-              color: const Color(0xFF68A0FF),
-              label: '成人',
-              asset: 'assets/adult_icon.png',
-              isAdult: true,
-              alignment: Alignment.topCenter,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16.0, 32.0, 16.0, 32.0),
+              child: ChooseButton(
+                color: const Color(0xFF68A0FF),
+                label: '1 歲以上兒童至成人',
+                asset: 'assets/adult_icon.png',
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => StepPlayerScreen(
+                        title: '哈姆立克',
+                        steps: heimlichAdultSteps,
+                        showMetronome: false,
+                      ),
+                    ),
+                  );
+                },
+              ),
             ),
           ),
           Expanded(
-            child: buildBtn(
-              color: const Color(0xFFAB76F9),
-              label: '嬰兒',
-              asset: 'assets/child_icon.png',
-              isAdult: false,
-              alignment: Alignment.bottomCenter,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16.0, 0, 16.0, 32.0),
+              child: ChooseButton(
+                color: const Color(0xFFAB76F9),
+                label: '未滿 1 歲嬰兒',
+                asset: 'assets/child_icon.png',
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => StepPlayerScreen(
+                        title: '哈姆立克',
+                        steps: heimlichInfantSteps,
+                        showMetronome: false,
+                      ),
+                    ),
+                  );
+                },
+              ),
             ),
-          ),
+          )
         ],
       ),
     );

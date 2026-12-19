@@ -21,13 +21,13 @@ FirstAid+ 是一款以緊急醫療救援與第一線急救輔助為核心的 Flu
 
 ### 4. 雙模式介面
 - **一般民眾模式（Layperson）**：App 預設首頁，提供止血、AED、CPR、哈姆立克等常用急救入口與即時位置地圖。
-- **專業模式（Expert）**：由首頁右上角「切換專業模式」進入，供具備急救訓練的使用者使用，後續將整合專業評估流程。
+- **專業模式（Expert）**：由首頁右上角「切換專業模式」進入，供具備急救訓練的使用者使用。目前提供創傷處置、非創傷處置、頸椎限制及固定、有毒動植物螫咬傷、急產接生等項目選單，各項目內容開發中。
 
 ### 5. 專業評估流程（開發中）
-- **MPCW**：病患評估流程，依「創傷（Trauma）」與「非創傷（Non-Traumatic）」分流，涵蓋意識、呼吸道、呼吸、循環、生命徵象、神經功能與暴露檢查等步驟。
+- **MPCW**：病患評估流程，依「創傷（Trauma）」與「非創傷（Non-Traumatic）」分流，涵蓋呼吸道、呼吸、循環、神經學評估、全身檢視與生命徵象量測等步驟。
 - **CSMR**：脊椎固定（Spine Stabilization）相關指引。
 
-> 以上專業模組目前僅建立檔案架構，內容尚在開發中。
+> MPCW 各步驟文字已建立，尚未接入畫面；八大生命徵象與 CSMR 內容尚在開發中。
 
 ## 技術使用
 
@@ -66,8 +66,10 @@ lib/
 │   │   └── location/
 │   │       └── location_service.dart
 │   └── widgets/
+│       ├── choose_button.dart
 │       ├── square_button.dart
-│       └── step_player.dart
+│       ├── step_player.dart
+│       └── under_construction.dart
 │
 └── features/
     ├── layperson/          # 一般民眾模式（預設首頁）
@@ -86,16 +88,16 @@ lib/
     │
     ├── MPCW/               # 病患評估流程（開發中）
     │   ├── Shared/
-    │   │   ├── consciousness.dart
-    │   │   ├── breath.dart
-    │   │   ├── cycle.dart
-    │   │   └── vital_signs.dart
+    │   │   ├── breath.dart         # 呼吸評估與給氧
+    │   │   ├── cycle.dart          # 循環評估
+    │   │   ├── support.dart        # 生命徵象量測與病史詢問
+    │   │   └── vital_signs.dart    # 八大生命徵象（開發中）
     │   ├── Trauma/
-    │   │   └── airway.dart
+    │   │   └── airway.dart         # 呼吸道處置
     │   └── Non-Traumatic/
-    │       ├── airway.dart
-    │       ├── disability.dart
-    │       └── exposure.dart
+    │       ├── airway.dart         # 呼吸道處置
+    │       ├── disability.dart     # 神經學評估（GCS、瞳孔、感覺）
+    │       └── exposure.dart       # 全身檢視與傷口處置
     │
     └── CSMR/               # 脊椎固定（開發中）
         └── spine_stabilization.dart

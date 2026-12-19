@@ -63,7 +63,6 @@ class _StepPlayerScreenState extends State<StepPlayerScreen> {
     _bgPlayer = AudioPlayer()..setReleaseMode(ReleaseMode.loop);
     _stepPlayer = AudioPlayer()..setReleaseMode(ReleaseMode.stop);
 
-    // 進場即開節拍器（loop 不要停）
     if (widget.showMetronome) {
       _stopMetronome();
     } else {
